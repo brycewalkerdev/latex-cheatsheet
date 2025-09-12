@@ -11,13 +11,21 @@
 \usepackage[t1]{sourcesanspro}
 \usepackage{multicol}
 \usepackage{wrapfig}
-\usepackage[top=0mm,bottom=1mm,left=0mm,right=1mm]{geometry}
+% \usepackage[top=0mm,bottom=1mm,left=0mm,right=1mm]{geometry}
+% make room for a header line:
+\usepackage[includehead,headsep=4pt,
+            top=5mm,bottom=5mm,left=5mm,right=5mm]{geometry}
+
 \usepackage[framemethod=tikz]{mdframed}
 \usepackage{microtype}
 \usepackage{pdfpages}
 
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
 \let\bar\overline
 
-\include{contents/def}
+% \include{contents/def}
+\input{contents/def}
 
 \begin{document}
