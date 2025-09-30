@@ -1,0 +1,47 @@
+\section{Power}
+PF Ang: $\theta = \theta_v - \theta_i$ \\
+PF: $pf = \cos\theta = P/S$ \\
+$\bar{S} / P + jQ = S \angle \theta = \bar{V}\bar{I}*$ \\
+L: I lag V by 90, C: I lead V by 90
+$ P = S \cos{\theta}$, $Q = S \sin\theta = S \sqrt{1-pf^2} $ \\
+$ \mathbf{|S| = V I} $ \\
+L: consume VAR (+); $X_L = \omega L$, C: generate (-); $X_C = \frac{1}{\omega C}$\\
+\subsection{3 Phase}
+Phase Voltage: \\
+$v_{an}(t) = \mathbf{V_m} \cos(\omega t)(V)$ \\
+$v_{bn}(t) = \mathbf{V_m} \cos(\omega t - 120\deg)(V)$ \\
+$v_{cn}(t) = \mathbf{V_m} \cos(\omega t - 240\deg)(V)$ \\
+Delta: \\
+$V_{ab} = | V_{ab} | \angle 0$\\
+$V_{bc} = | V_{ab} | \angle -120$\\
+$V_{ca} = | V_{ab} | \angle -240$\\
+Systems
+$V_{ab} = V_{an} - V_{bn}$\\
+$V_{ab} = \sqrt{3} V_{an}\angle{30^\circ}$\\
+$V_{bc} = \sqrt{3} |V_{V_p}|\angle{-90^\circ}$\\
+$V_{ca} = \sqrt{3} |V_{V_p}|\angle{-210^\circ}$\\
+$V_L = \sqrt{3}|V_p| = \text{ Line Voltage}$\\
+\subsection{Balanced V/I}
+$v_an(t) = V_m \cos(\omega t)$\\
+$v_bn(t) = V_m \cos(\omega t - 120^\circ)$\\
+$v_cn(t) = V_m \cos(\omega t - 240^\circ)$\\
+$i_a(t) = I_m \cos(\omega t - \theta)$\\
+$i_b(t) = I_m \cos(\omega t - \theta - 120^\circ)$\\
+$i_b(t) = I_m \cos(\omega t - \theta - 240^\circ)$\\
+Instantaneous Power: \\
+$p(t) = v_{an}(t)i_{a}(t)+v_{bn}(t)i_b(t)+v_{cn}(t)i_c(t)$\\
+Balanced Instantanous Power: \\
+$p(t) = 3 \frac{V_m I_m}{2}\cos(\theta)$ \\
+$p(t) = 3 \frac{\sqrt{3}}{2}V_l I_l\cos(\theta)$ \\
+$\Delta \rightarrow$ Y:\\
+$R_a = \frac{R_1R_2}{R_1+R_2+R_3}$\\
+$R_b = \frac{R_2R_3}{R_1+R_2+R_3}$\\
+$R_c = \frac{R_3R_1}{R_1+R_2+R_3}$\\
+Y $\rightarrow \Delta $:\\
+$R_1 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_b}$\\
+$R_2 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_c}$\\
+$R_3 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_a}$\\
+
+
+
+
