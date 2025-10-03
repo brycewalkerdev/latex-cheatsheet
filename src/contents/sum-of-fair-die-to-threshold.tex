@@ -1,0 +1,8 @@
+\section{Running Sum of Fair Die to Threshold (Simulation framing)}
+Let $S_n=\sum_{i=1}^n D_i$, with $D_i\sim\mathrm{Uniform}\{1,\dots,6\}$ iid, and
+$X=\min\{n:\ S_n\ge T\}$ (here $T=100$). PMF of $X$ is complicated; estimate by Monte Carlo. \\
+\subsection{MATLAB tips (stem + RNG)}
+\verb|roll = ceil(6*rand(1));|\quad (one fair die) \\
+Accumulate until $S\ge T$; tally counts of $X$ in an array; normalize by trials $Q$; \verb|stem(1:100,pX)| \\
+
+

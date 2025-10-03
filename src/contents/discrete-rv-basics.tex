@@ -1,0 +1,16 @@
+\section{Discrete RV Basics}
+$P(X=x) = p_X(x)$, \quad $F_X(x)=P(X\le x)=\sum_{t\le x} p_X(t)$ \\
+$\mathbb{E}[g(X)] = \sum_x g(x)\,p_X(x)$ \\
+$\mathbb{E}[X] = \sum_x x\,p_X(x)$ \quad $\mathrm{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2$ \\
+$\mathrm{Var}[g(X)]=\mathbb{E}[g(X)^2]-\big(\mathbb{E}[g(X)]\big)^2$ \\
+\textbf{Indicator trick: } For event $A$, $1_A\in\{0,1\}$, $\; \mathbb{E}[1_A]=P(A)$ \\
+\textbf{Linearity: } $\mathbb{E}\!\left[\sum_i X_i\right]=\sum_i \mathbb{E}[X_i]$ \ (no independence needed) \\
+
+\subsection{Useful Sums}
+Geometric series: $\sum_{k=0}^{\infty} r^k=\frac{1}{1-r}$ \ (for $|r|<1$) \\
+Arith–geom: $\sum_{k=1}^{\infty} k r^{k} = \frac{r}{(1-r)^2}$, \
+$\sum_{k=1}^{\infty} k r^{k-1} = \frac{1}{(1-r)^2}$ \\
+Higher moments: $\sum_{k=1}^{\infty} k^2 r^{k} = \frac{r(1+r)}{(1-r)^3}$, \
+$\sum_{k=1}^{\infty} k^3 r^{k} = \frac{r(1+4r+r^2)}{(1-r)^4}$ \\
+
+

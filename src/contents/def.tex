@@ -15,8 +15,34 @@
 \everymath\expandafter{\the\everymath \color{myblue}}
 \everydisplay\expandafter{\the\everydisplay \color{myblue}}
 
-\renewcommand{\baselinestretch}{.8}
+\renewcommand{\baselinestretch}{.9}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
 \pagestyle{empty}
+
+% Section title: less vertical space before and after
+\titlespacing*{\section}
+  {0pt}     % left margin
+  {4pt plus 1pt minus 1pt}   % space above
+  {3pt plus 1pt minus 1pt}   % space below
+
+% Subsection title: even tighter
+\titlespacing*{\subsection}
+  {0pt}
+  {3pt plus 1pt minus 1pt}
+  {2pt plus 1pt minus 1pt}
+
+% Optional: make titles a bit smaller and bold-blue
+\titleformat{\section}
+  {\bfseries\large\color{myblue}} % style
+  {}{0pt}{}                       % no label
+
+\titleformat{\subsection}
+  {\bfseries\normalsize\color{myblue}}
+  {}{0pt}{}
+
 
 \global\mdfdefinestyle{header}{%
 linecolor=gray,linewidth=1pt,%
@@ -27,7 +53,7 @@ leftmargin=0mm,rightmargin=0mm,skipbelow=0mm,skipabove=0mm,
 \begin{mdframed}[style=header]
 \footnotesize
 \sffamily
-Machines Exam 1\\
+ISS-2 HW3\\
 von~Tim~S.,~Seite~\thepage~von~2
 \end{mdframed}
 }
@@ -35,137 +61,7 @@ von~Tim~S.,~Seite~\thepage~von~2
 \pagestyle{fancy}
 \fancyhf{} % clear
 \renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\footnotesize\sffamily Machines Exam 1}
+\fancyhead[L]{\footnotesize\sffamily ISS-2 HW3}
 \fancyhead[R]{\footnotesize\sffamily Bryce Walker, 10909834 \thepage{} of \pageref{LastPage}}
 \setlength{\headheight}{14pt}
-% \setlength{\headsep}{4pt}
-% Give yourself a little top margin for the header:
-% \usepackage[top=8mm,bottom=1mm,left=0mm,right=1mm]{geometry}
-
-
-% \makeatletter % Author: https://tex.stackexchange.com/questions/218587/how-to-set-one-header-for-each-page-using-multicols
-% \renewcommand{\section}{\@startsection{section}{1}{0mm}%
-%                                 {.2ex}%
-%                                 {.2ex}%x
-%                                 {\color{myblue}\sffamily\small\bfseries}}
-% \renewcommand{\subsection}{\@startsection{subsection}{1}{0mm}%
-%                                 {.2ex}%
-%                                 {.2ex}%x
-%                                 {\sffamily\bfseries}}
-%
-%
-%
-% \def\multi@column@out{%
-%    \ifnum\outputpenalty <-\@M
-%    \speci@ls \else
-%    \ifvoid\colbreak@box\else
-%      \mult@info\@ne{Re-adding forced
-%                break(s) for splitting}%
-%      \setbox\@cclv\vbox{%
-%         \unvbox\colbreak@box
-%         \penalty-\@Mv\unvbox\@cclv}%
-%    \fi
-%    \splittopskip\topskip
-%    \splitmaxdepth\maxdepth
-%    \dimen@\@colroom
-%    \divide\skip\footins\col@number
-%    \ifvoid\footins \else
-%       \leave@mult@footins
-%    \fi
-%    \let\ifshr@kingsaved\ifshr@king
-%    \ifvbox \@kludgeins
-%      \advance \dimen@ -\ht\@kludgeins
-%      \ifdim \wd\@kludgeins>\z@
-%         \shr@nkingtrue
-%      \fi
-%    \fi
-%    \process@cols\mult@gfirstbox{%
-% %%%%% START CHANGE
-% \ifnum\count@=\numexpr\mult@rightbox+2\relax
-%           \setbox\count@\vsplit\@cclv to \dimexpr \dimen@-1cm\relax
-% \setbox\count@\vbox to \dimen@{\vbox to 1cm{\header}\unvbox\count@\vss}%
-% \else
-%       \setbox\count@\vsplit\@cclv to \dimen@
-% \fi
-% %%%%% END CHANGE
-%             \set@keptmarks
-%             \setbox\count@
-%                  \vbox to\dimen@
-%                   {\unvbox\count@
-%                    \remove@discardable@items
-%                    \ifshr@nking\vfill\fi}%
-%            }%
-%    \setbox\mult@rightbox
-%        \vsplit\@cclv to\dimen@
-%    \set@keptmarks
-%    \setbox\mult@rightbox\vbox to\dimen@
-%           {\unvbox\mult@rightbox
-%            \remove@discardable@items
-%            \ifshr@nking\vfill\fi}%
-%    \let\ifshr@king\ifshr@kingsaved
-%    \ifvoid\@cclv \else
-%        \unvbox\@cclv
-%        \ifnum\outputpenalty=\@M
-%        \else
-%           \penalty\outputpenalty
-%        \fi
-%        \ifvoid\footins\else
-%          \PackageWarning{multicol}%
-%           {I moved some lines to
-%            the next page.\MessageBreak
-%            Footnotes on page
-%            \thepage\space might be wrong}%
-%        \fi
-%        \ifnum \c@tracingmulticols>\thr@@
-%                     \hrule\allowbreak \fi
-%    \fi
-%    \ifx\@empty\kept@firstmark
-%       \let\firstmark\kept@topmark
-%       \let\botmark\kept@topmark
-%    \else
-%       \let\firstmark\kept@firstmark
-%       \let\botmark\kept@botmark
-%    \fi
-%    \let\topmark\kept@topmark
-%    \mult@info\tw@
-%         {Use kept top mark:\MessageBreak
-%           \meaning\kept@topmark
-%          \MessageBreak
-%          Use kept first mark:\MessageBreak
-%           \meaning\kept@firstmark
-%         \MessageBreak
-%          Use kept bot mark:\MessageBreak
-%           \meaning\kept@botmark
-%         \MessageBreak
-%          Produce first mark:\MessageBreak
-%           \meaning\firstmark
-%         \MessageBreak
-%         Produce bot mark:\MessageBreak
-%           \meaning\botmark
-%          \@gobbletwo}%
-%    \setbox\@cclv\vbox{\unvbox\partial@page
-%                       \page@sofar}%
-%    \@makecol\@outputpage
-%      \global\let\kept@topmark\botmark
-%      \global\let\kept@firstmark\@empty
-%      \global\let\kept@botmark\@empty
-%      \mult@info\tw@
-%         {(Re)Init top mark:\MessageBreak
-%          \meaning\kept@topmark
-%          \@gobbletwo}%
-%    \global\@colroom\@colht
-%    \global \@mparbottom \z@
-%    \process@deferreds
-%    \@whilesw\if@fcolmade\fi{\@outputpage
-%       \global\@colroom\@colht
-%       \process@deferreds}%
-%    \mult@info\@ne
-%      {Colroom:\MessageBreak
-%       \the\@colht\space
-%               after float space removed
-%               = \the\@colroom \@gobble}%
-%     \set@mult@vsize \global
-%   \fi}
-%
-% \makeatother
 \setlength{\parindent}{0pt}

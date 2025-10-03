@@ -1,25 +1,87 @@
-\section{Transformers}
-Recall: \\
-$N_1/N_2 = V_1/V_2 = I_2/I_1 = a$ \\
-Reflected Impedance: \\
-$Z_1 = Z_2(N_1/N_2)^2$ \\
-Dot Convention: \\
-If dots are on the same side, positive voltage is on the same side. Current that flows into one dot flows out of the other dot. \\
-Voltage Regulation:\\
-$VR = \frac{V_{s,nl} - V_{S,fl}}{V_{S,fl}}\times 100 \% $\\
-If no load at $V_s=V_p/a$: \\
-$VR = \frac{V_p/a - V_{S,fl}}{V_{S,fl}}\times 100 \% $\\
-Efficiency: \\
-$\eta = \frac{P_{out}}{P_{in}} \times 100 \%$ \\
-$\eta = \frac{P_{out}}{P_{out} + P_{loss}} \times 100 \%$ \\
-Per Unit:
-Given $S_{3\phi,b}$ and $V_{\phi,b}$, \\
-$I_{\phi,b}= \frac{S_{3\phi,b}}{3V_{\phi,b}}$ \\
-$Z_b, R_b or X_b = \frac{V_{\phi,b}}{I_{\phi,b}} == \frac{3(V_{phi,b})^2}{S_{3\phi,b}}$ \\
-Note: $I_{L,bA} = \frac{S_{3\phi,b}}{\sqrt{3}V_{L,b}}$ \\
-Per Unit \\
-$S_b$ is the same in all regions \\
-$V_b$ changes from region to region following turns ratio
+\section{Discrete RV Basics}
+$P(X=x) = p_X(x)$, \quad $F_X(x)=P(X\le x)=\sum_{t\le x} p_X(t)$ \\
+$\mathbb{E}[g(X)] = \sum_x g(x)\,p_X(x)$ \\
+$\mathbb{E}[X] = \sum_x x\,p_X(x)$ \quad $\mathrm{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2$ \\
+$\mathrm{Var}[g(X)]=\mathbb{E}[g(X)^2]-\big(\mathbb{E}[g(X)]\big)^2$ \\
+\textbf{Indicator trick: } For event $A$, $1_A\in\{0,1\}$, $\; \mathbb{E}[1_A]=P(A)$ \\
+\textbf{Linearity: } $\mathbb{E}\!\left[\sum_i X_i\right]=\sum_i \mathbb{E}[X_i]$ \ (no independence needed) \\
 
+\subsection{Useful Sums}
+Geometric series: $\sum_{k=0}^{\infty} r^k=\frac{1}{1-r}$ \ (for $|r|<1$) \\
+Arith–geom: $\sum_{k=1}^{\infty} k r^{k} = \frac{r}{(1-r)^2}$, \
+$\sum_{k=1}^{\infty} k r^{k-1} = \frac{1}{(1-r)^2}$ \\
+Higher moments: $\sum_{k=1}^{\infty} k^2 r^{k} = \frac{r(1+r)}{(1-r)^3}$, \
+$\sum_{k=1}^{\infty} k^3 r^{k} = \frac{r(1+4r+r^2)}{(1-r)^4}$ \\
 
+\section{Geometric Distribution (Number of trials to first success)}
+$X\sim\mathrm{Geom}(p)$ on $\{1,2,\dots\}$: \quad $P(X=k)=(1-p)^{k-1}p$ \\
+$\mathbb{E}[X]=\frac{1}{p}$ \quad $\mathrm{Var}(X)=\frac{1-p}{p^2}$ \\
+MGF (if needed): $M_X(t)=\mathbb{E}[e^{tX}] = \dfrac{pe^{t}}{1-(1-p)e^{t}}$ \ (valid for $e^{t}(1-p)<1$) \\
+\textbf{Power moment (handy for coin game): } For $a>0$ with $a(1-p)<1$, \
+$\mathbb{E}[a^{X}] = \displaystyle\sum_{k=1}^{\infty} a^{k}(1-p)^{k-1}p
+= \frac{ap}{1-a(1-p)}$ \\
+
+\section{Dice Min / Max Identities}
+Let $D_1,D_2$ be iid uniform on $\{1,\dots,6\}$. Define $M=\min(D_1,D_2)$, $Z=\max(D_1,D_2)$.
+\subsection{Distribution via survivor/CDF method}
+$P(M\ge m)=P(D_1\ge m, D_2\ge m)=\left(\dfrac{7-m}{6}\right)^{\!2},\quad m=1,\dots,6$ \\
+$P(M= m)=P(M\ge m)-P(M\ge m+1)
+=\left(\dfrac{7-m}{6}\right)^{\!2}-\left(\dfrac{6-m}{6}\right)^{\!2}$ \\
+$P(Z\le z)=P(D_1\le z, D_2\le z)=\left(\dfrac{z}{6}\right)^{\!2},\quad z=1,\dots,6$ \\
+$P(Z= z)=P(Z\le z)-P(Z\le z-1)
+=\left(\dfrac{z}{6}\right)^{\!2}-\left(\dfrac{z-1}{6}\right)^{\!2}$ \\
+
+\subsection{Expectations/Moments from PMF}
+$\mathbb{E}[M] = \sum_{m=1}^{6} m\,P(M=m)$ \ , \
+$\mathrm{Var}(M)=\mathbb{E}[M^2]-\mathbb{E}[M]^2$ \ , \
+$\mathbb{E}[M^3]=\sum_{m=1}^{6} m^3 P(M=m)$ \\
+
+\section{“Time to See a Color” (Coupon/Single-Target Case)}
+Uniform color among $C$ colors, success probability $p=\frac{1}{C}$ each draw. \\
+$X=\text{draws until first target color}\ \Rightarrow\ X\sim\mathrm{Geom}(p)$: \\
+$P(X=k)=(1-p)^{k-1}p$, \quad $\mathbb{E}[X]=\dfrac{1}{p}=C$, \quad $\mathrm{Var}(X)=\dfrac{1-p}{p^2}$ \\
+
+\section{Running Sum of Fair Die to Threshold (Simulation framing)}
+Let $S_n=\sum_{i=1}^n D_i$, with $D_i\sim\mathrm{Uniform}\{1,\dots,6\}$ iid, and
+$X=\min\{n:\ S_n\ge T\}$ (here $T=100$). PMF of $X$ is complicated; estimate by Monte Carlo. \\
+\subsection{MATLAB tips (stem + RNG)}
+\verb|roll = ceil(6*rand(1));|\quad (one fair die) \\
+Accumulate until $S\ge T$; tally counts of $X$ in an array; normalize by trials $Q$; \verb|stem(1:100,pX)| \\
+
+\section{Favorable Coin Game (Payout $2^q$ at first Tails)}
+Let $Q\sim\mathrm{Geom}(p)$ with $p=P(\text{Tails})$. For a fair coin, $p=\tfrac12$ so $P(Q=q)=2^{-q}$. \\
+\subsection{Expected flips}
+$\mathbb{E}[Q]=\dfrac{1}{p}=2$ (fair coin). \\
+\subsection{Expected payout (uncapped)}
+$\mathbb{E}[2^{Q}]
+=\sum_{q=1}^{\infty} 2^{q}\,p(1-p)^{q-1}
+=\frac{2p}{1-2(1-p)}$ \quad (valid if $2(1-p)<1$) \\
+For a fair coin, $2(1-p)=1$ $\Rightarrow$ \textit{diverges} (infinite expectation). \\
+\subsection{Expected payout with cap at $q\le N$}
+Pay $2^q$ for $q\le N$, and $2^N$ if heads occurs $N$ times first: \\
+$\mathbb{E}[\text{payout}]
+=\sum_{q=1}^{N} 2^{q}\,p(1-p)^{q-1}
+\;+\; 2^{N}\,(1-p)^{N}$ \\
+For a fair coin ($p=\tfrac12$): \
+$\mathbb{E}[\text{payout}]
+=\sum_{q=1}^{N} 2^{q}\,2^{-q} + 2^{N}\,2^{-N}
+= N + 1$ \\
+
+\section{Transformations (for things like $\mathrm{Var}[1/X]$)}
+Given discrete $X$ with pmf $p_X$, and $Y=g(X)$, \\
+$\mathbb{E}[Y]=\sum_x g(x)p_X(x)$ \ , \
+$\mathbb{E}[Y^2]=\sum_x g(x)^2 p_X(x)$ \ , \
+$\mathrm{Var}(Y)=\mathbb{E}[Y^2]-\mathbb{E}[Y]^2$ \\
+\textit{Example: } $Y=\dfrac{1}{X}$: \
+$\mathbb{E}\!\left[\dfrac{1}{X}\right]=\sum_x \dfrac{1}{x} p_X(x)$, \
+$\mathrm{Var}\!\left[\dfrac{1}{X}\right]
+=\sum_x \dfrac{1}{x^2} p_X(x) - \left(\sum_x \dfrac{1}{x} p_X(x)\right)^{\!2}$ \\
+
+\section{Handy Dice Facts}
+$P(D=k)=\dfrac{1}{6}$,\ $k=1,\dots,6$;\quad
+$P(D\ge k)=\dfrac{7-k}{6}$;\quad
+$\mathbb{E}[D]=\dfrac{1+6}{2}=3.5$;\quad
+$\mathrm{Var}(D)=\dfrac{35}{12}$ \\
+For iid $D_1,D_2$: \
+$P(D_1=D_2)=\dfrac{1}{6}$,\quad $P(\min=m \text{ or } \max=z)$ as above. \\
 
