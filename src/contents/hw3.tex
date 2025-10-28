@@ -1,0 +1,28 @@
+\section{HW3}
+
+Find mechanical speed / electrical freq: \\
+$f = \frac{p}{2} \times \frac{n}{60}$ \\
+
+- Internal generated phase voltage where $N_c$ is turns per phase and $\phi$ is flux per pole\\
+$E_A = \sqrt{2} \pi N_c \phi f$ \\
+
+Hz $\rightarrow$ rad, multiply by $2\pi$ \\
+
+Given an output voltage, trying to find voltage at a different mechanical r/s, use ratio of $\frac{\text{ratio * mechanical speed}}{\text{base mechanical speed}} \times \text{base voltage}$ \\
+
+$P_\text{out} = \frac{3V_\phi E_A \sin{\delta}}{X_S}$, $P_{\text{max}}$ at $\delta = 90^\circ$ \\
+
+$E_A = V_\phi \pm I_A (R_A + j X_S)$, + for generator, − for motor \\
+
+$I_{\text{line}} = \frac{P}{\sqrt{3}V_L(pf)}$ \\
+
+$|E_{af}| = \omega_e L_{af} I_f / \sqrt{2}$, magnitude because we want DC \\
+
+- Do not forget to add your $I$ angles! (from pf) \\
+- ELI the ICE man: L → current lags voltage (inductor), C → current leads voltage (capacitor) \\
+
+\textbf{Voltage Regulation} \\
+
+$VR = \frac{V_{NL} - V_{FL}}{V_{FL}} \times 100$ where $V_{NL} = E_A$ and $V_{FL} = V_\phi$ \\
+
+

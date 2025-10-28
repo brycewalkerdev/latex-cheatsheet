@@ -1,47 +1,64 @@
 \section{Power}
 PF Ang: $\theta = \theta_v - \theta_i$ \\
 PF: $pf = \cos\theta = P/S$ \\
-$\bar{S} / P + jQ = S \angle \theta = \bar{V}\bar{I}*$ \\
-L: I lag V by 90, C: I lead V by 90
-$ P = S \cos{\theta}$, $Q = S \sin\theta = S \sqrt{1-pf^2} $ \\
-$ \mathbf{|S| = V I} $ \\
-L: consume VAR (+); $X_L = \omega L$, C: generate (-); $X_C = \frac{1}{\omega C}$\\
-\subsection{3 Phase}
+$\bar{S} = P + jQ = S \angle \theta = \bar{V}\bar{I}^*$ \\
+L: $I$ lags $V$ by $90^\circ$, C: $I$ leads $V$ by $90^\circ$ \\
+$P = S \cos{\theta}$, $Q = S \sin\theta = S \sqrt{1 - pf^2}$ \\
+$\mathbf{|S| = V_{\text{rms}} I_{\text{rms}}}$ \\
+L: consume VAR (+); $X_L = \omega L$, C: generate VAR (−); $X_C = \frac{1}{\omega C}$ \\
+Notes: Lead/lag is in reference to $I$. If $V$ is the reference ($0^\circ$), current leading means $\theta < 0$ (negative phase angle).
+
+\textbf{Three Phase} \\
+$P = \sqrt{3}V_L I_L (pf)$ \\
+$S = \sqrt{3}V_L I_L$ \\
+$Q = \sqrt{3}V_L I_L \sin(\phi)$ \\
+
+Currents: \\
+For a Delta (Δ) system: $I_\phi = \frac{I_L}{\sqrt{3}}$, 120° apart. \\
+For a Wye (Y) system: $I_\phi = I_L$. \\
+
 Phase Voltage: \\
-$v_{an}(t) = \mathbf{V_m} \cos(\omega t)(V)$ \\
-$v_{bn}(t) = \mathbf{V_m} \cos(\omega t - 120\deg)(V)$ \\
-$v_{cn}(t) = \mathbf{V_m} \cos(\omega t - 240\deg)(V)$ \\
-Delta: \\
-$V_{ab} = | V_{ab} | \angle 0$\\
-$V_{bc} = | V_{ab} | \angle -120$\\
-$V_{ca} = | V_{ab} | \angle -240$\\
-Systems
-$V_{ab} = V_{an} - V_{bn}$\\
-$V_{ab} = \sqrt{3} V_{an}\angle{30^\circ}$\\
-$V_{bc} = \sqrt{3} |V_{V_p}|\angle{-90^\circ}$\\
-$V_{ca} = \sqrt{3} |V_{V_p}|\angle{-210^\circ}$\\
-$V_L = \sqrt{3}|V_p| = \text{ Line Voltage}$\\
-\subsection{Balanced V/I}
-$v_an(t) = V_m \cos(\omega t)$\\
-$v_bn(t) = V_m \cos(\omega t - 120^\circ)$\\
-$v_cn(t) = V_m \cos(\omega t - 240^\circ)$\\
-$i_a(t) = I_m \cos(\omega t - \theta)$\\
-$i_b(t) = I_m \cos(\omega t - \theta - 120^\circ)$\\
-$i_b(t) = I_m \cos(\omega t - \theta - 240^\circ)$\\
-Instantaneous Power: \\
-$p(t) = v_{an}(t)i_{a}(t)+v_{bn}(t)i_b(t)+v_{cn}(t)i_c(t)$\\
-Balanced Instantanous Power: \\
-$p(t) = 3 \frac{V_m I_m}{2}\cos(\theta)$ \\
-$p(t) = 3 \frac{\sqrt{3}}{2}V_l I_l\cos(\theta)$ \\
-$\Delta \rightarrow$ Y:\\
-$R_a = \frac{R_1R_2}{R_1+R_2+R_3}$\\
-$R_b = \frac{R_2R_3}{R_1+R_2+R_3}$\\
-$R_c = \frac{R_3R_1}{R_1+R_2+R_3}$\\
-Y $\rightarrow \Delta $:\\
-$R_1 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_b}$\\
-$R_2 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_c}$\\
-$R_3 = \frac{R_aR_b+R_bR_c+R_cR_a}{R_a}$\\
+$v_{an}(t) = V_m \cos(\omega t)$ (V) \\
+$v_{bn}(t) = V_m \cos(\omega t - 120^\circ)$ (V) \\
+$v_{cn}(t) = V_m \cos(\omega t - 240^\circ)$ (V) \\
 
+\textbf{Delta System:} \\
+$V_{ab} = |V_{ab}| \angle 0^\circ$ \\
+$V_{bc} = |V_{ab}| \angle -120^\circ$ \\
+$V_{ca} = |V_{ab}| \angle -240^\circ$ \\
 
+Relations: \\
+$V_{ab} = V_{an} - V_{bn}$ \\
+$V_{ab} = \sqrt{3}V_{an}\angle{30^\circ}$ \\
+$V_{bc} = \sqrt{3}|V_\phi|\angle{-90^\circ}$ \\
+$V_{ca} = \sqrt{3}|V_\phi|\angle{-210^\circ}$ \\
+$V_L = \sqrt{3}|V_\phi| = \text{Line Voltage}$ \\
 
+\textbf{Balanced Voltages and Currents:} \\
+$v_{an}(t) = V_m \cos(\omega t)$ \\
+$v_{bn}(t) = V_m \cos(\omega t - 120^\circ)$ \\
+$v_{cn}(t) = V_m \cos(\omega t - 240^\circ)$ \\
+$i_a(t) = I_m \cos(\omega t - \theta)$ \\
+$i_b(t) = I_m \cos(\omega t - \theta - 120^\circ)$ \\
+$i_c(t) = I_m \cos(\omega t - \theta - 240^\circ)$ \\
+
+\textbf{Instantaneous and Average Power:} \\
+$p(t) = v_{an}(t)i_a(t) + v_{bn}(t)i_b(t) + v_{cn}(t)i_c(t)$ \\
+For a balanced system, total instantaneous power is constant: \\
+$P = 3 \frac{V_m I_m}{2} \cos(\theta)$ \\
+In RMS form: $P = \sqrt{3}V_L I_L \cos(\theta)$ \\
+
+\textbf{Delta–Wye Conversions:} \\
+
+$\Delta \rightarrow$ Y: \\
+$R_a = \frac{R_1 R_3}{R_1 + R_2 + R_3}$ \\
+$R_b = \frac{R_1 R_2}{R_1 + R_2 + R_3}$ \\
+$R_c = \frac{R_2 R_3}{R_1 + R_2 + R_3}$ \\
+
+Y $\rightarrow \Delta$: \\
+$R_{ab} = \frac{R_aR_b + R_bR_c + R_cR_a}{R_c}$ \\
+$R_{bc} = \frac{R_aR_b + R_bR_c + R_cR_a}{R_a}$ \\
+$R_{ca} = \frac{R_aR_b + R_bR_c + R_cR_a}{R_b}$ \\
+
+Notes: Line voltage is measured between two lines (e.g. $V_{ab}$), and phase voltage is measured from line to neutral (e.g. $V_{an}$). Terminal voltage refers to the line voltage. Assume line quantities are given unless otherwise stated.
 
