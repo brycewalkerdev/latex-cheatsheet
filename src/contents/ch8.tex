@@ -16,3 +16,104 @@ with increasing load. \\
     \tau_\text{ind} &= K\phi I_A
   \end{aligned}
 \]
+\subsection{Magnetization Curve}
+Max power per pound, motors and generators operate at saturation
+point (knee) of magnetization curve \\
+
+\subsection{Separately Excited DC Motor}
+$E_A = K \phi \omega_m$ \\
+$\tau_{\text{ind}} = K \phi I_A$ \\
+$I_F = \dfrac{V_F}{R_F}$ \\
+$V_T = E_A + R_A I_A$ \\
+$I_L = I_A$ \\
+
+\subsection{Shunt DC Motor}
+\[
+% tex-fmt: off
+\left\{
+  \begin{aligned}
+    E_A &= K\phi\omega_m \\
+    \tau_{\text{ind}} &= K\phi I_A \\
+    V_T &= E_A + R_A I_A
+  \end{aligned}
+\right.
+% tex-fmt: on
+\]
+\[
+  I_A = I_L - I_F
+\]
+\[
+  I_F = \frac{V_T}{R_F}
+\]
+\[
+  \omega_m = \frac{V_T}{K\phi} - \frac{R_A}{(K\phi)^2}\,\tau_{\text{ind}}
+\]
+\subsection{Accounting for Armature Reaction}
+$F_\text{net} = N_f I_F - F_{AR}$ \\
+$I^*_F = I_F - \frac{F_\text{AR}}{N_F}$ \\
+
+\subsection{Speed Control of Shunt DC Motors}
+\defn{Torque Speed Equation:}{
+  \\
+  \omega_m = \frac{V_t}{K \phi} - \frac{R_A}{(K \phi)^2}\tau_\text{ind}\\
+}
+Speed may be varied by changing terminal voltage $V_T$, or mag flux $\phi$
+\textbf{Adjust Speed:} \\
+1. Adjust field resistance $R_F$ (field flux) \\
+2. Adjust the terminal voltage applied to the armature $V_A$ \\
+3. Insert a resistor in series with armature circuit (less common)
+\textbf{Adjust Flux:} \\
+1. Increasing $R_F$ causes $I_F \,(= V_T / R_F \uparrow)$ to decrease. \\
+2. Decreasing $I_F$ decreases $\phi$. \\
+3. Decreasing $\phi$ lowers $E_A (= K \phi \omega_m)$. \\
+4. Decreasing $E_A$ increases $I_A (= (V_T - E_A)/R_A)$. \\
+5. Increasing $I_A$ increases $\tau_{\text{ind}} (= K \phi I_A)$,
+with the change in $I_A$ dominant over the change in flux. \\
+6. Increasing $\tau_{\text{ind}}$ makes $\tau_{\text{ind}} >
+\tau_{\text{load}}$, and speed $\omega_m$ increases. \\
+7. Increasing $\omega_m$ increases $E_A = K \phi \omega_m$ again. \\
+8. Increasing $E_A$ decreases $I_A$. \\
+9. Decreasing $I_A$ decreases $\tau_{\text{ind}}$ until
+$\tau_{\text{ind}} = \tau_{\text{load}}$ at higher $\omega_m$. \\
+\textbf{Adjust Armature-Voltage}
+Note: Field voltage is not changed, acts as seperately excited motor \\
+1. Increasing $V_A$ increases $I_A \left[ = \dfrac{(V_A - E_A)}{R_A}\right]$. \\
+2. Increasing $I_A$ increases $\tau_{\text{ind}} (= K \phi I_A \uparrow)$. \\
+3. Increasing $\tau_{\text{ind}}$ makes $\tau_{\text{ind}} >
+\tau_{\text{load}}$, increasing $\omega_m$. \\
+4. Increasing $\omega_m$ increases $E_A (= K \phi \omega_m \uparrow)$. \\
+5. Increasing $E_A$ decreases $I_A \left[ = \dfrac{(V_A \uparrow -
+E_A)}{R_A}\right]$. \\
+6. Decreasing $I_A$ decreases $\tau_{\text{ind}}$ until
+$\tau_{\text{ind}} = \tau_{\text{load}}$ at higher $\omega_m$. \\
+\textbf{Insert Resistor} \\
+- Rarely used because of high losses \\
+- Only when operating at full speed is very inexpensive \\
+\subsection{Series DC Motor}
+$I_A = I_S = I_L$ \\
+$V_T = E_A + I_A (R_A + R_S)$ \\
+\textit{Torque Characteristics} \\
+$\phi = c I_A4$ (assuming linear magnetization) \\
+$\tau_{ind} = K \phi I_A \ K c I^2_A$ \\
+$I_A = \sqrt{\frac{\tau_{\text{ind}}}{Kc}}$
+\[
+  \begin{aligned}
+    V_T &= E_A + I_A (R_A + R_S) \\
+    &= K\phi \omega_m + \sqrt{\frac{\tau_{ind}}{KC}}(R_A+R_S)
+  \end{aligned}
+\]
+$\omega_m = \frac{V_T}{\sqrt{\tau_{ind}Kc}}- \frac{(R_A + R_S)}{Kc}$
+\subsection{Compound DC Motor}
+- Has shunt and series field \\
+- Current flowing into a dot produces a positive MMF \\
+\subsection{DC Generator Equiv Circuit}
+$V_T = E_A - I_A R_A$ \\
+\textit{Separately Excited DC Generator} \\
+- Net mmf and equiv field currents of generator in presense of \\
+armature rectaion are given by: \\
+\[
+  \begin{aligned}
+    F_\text{net} &= N_f I_f - F_{AR} \\
+    I^*_F &= I_f - \frac{F_{AR}}{N_F}
+  \end{aligned}
+\]

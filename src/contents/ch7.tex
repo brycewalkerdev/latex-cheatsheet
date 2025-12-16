@@ -1,5 +1,5 @@
 \section{CH7 DC Machinery}
-\textbf{Rotating Loop} \\
+\subsection{Rotating Loop Basics}
 \paragraph{Induced Voltage.}
 \defn{Voltage Induced on Segment}{
   \\
@@ -29,6 +29,7 @@ For segments perpendicular to the field:
   E_A = \left(\frac{PZ}{2\pi a}\right) \phi \omega_m = K \phi \omega_m
 \]
 
+\subsection{Induced Torque}
 \paragraph{Induced Torque.}
 Note: $\mathbf{F} = i(\ell \times \mathbf{B})$\\
 \[
@@ -50,7 +51,14 @@ Note: If given a $\tau_\text{load}$, set it equal to
 $\tau_\text{induced}$ to solve \\
 $\theta_e = \frac{P}{2}\theta_m$ \\
 
-\textbf{Armature Reaction Effects} \\
+\subsection{Separately Excited DC Motor}
+$E_A = K \phi \omega_m$ \\
+$\tau_{\text{ind}} = K \phi I_A$ \\
+$I_F = \dfrac{V_F}{R_F}$ \\
+$V_T = E_A + R_A I_A$ \\
+$I_L = I_A$ \\
+
+\subsection{Armature Reaction Effects}
 \textit{Neutral-Plane Shift} \\
 Generator: plane shifts in direction of motion \\
 Generator: plane shifts in opposite direction of motion \\
@@ -62,7 +70,7 @@ Motor: Runaway conditions \\
 \textit{L di/dt Voltages} \\
 Inductive kick causing high voltages in shorted commutator. Causes
 sparking and arcing \\
-\textbf{Solutions to Reaction Effects} \\
+\subsection{Mitigation Techniques}
 1. Shift brushes to new neutral-plane \\
 2. Place commutating poles or interpoles midway between main poles to
 balance mmf \\
