@@ -1,6 +1,6 @@
 \section{CH7 DC Machinery}
 \textbf{Rotating Loop} \\
-\textit{Induced Voltage}
+\paragraph{Induced Voltage.}
 \defn{Voltage Induced on Segment}{
   \\
   e_\text{ind} = (v \times \mathbf{B}) \cdot \mathbf{\ell}
@@ -25,15 +25,26 @@ For segments perpendicular to the field:
   \end{cases}
 \]
 \noindent where \(\phi = (\pi r \ell) B = A_{p} B\).
+\[
+  E_A = \left(\frac{PZ}{2\pi a}\right) \phi \omega_m = K \phi \omega_m
+\]
 
-\textit{Induced Torque} \\
+\paragraph{Induced Torque.}
 Note: $\mathbf{F} = i(\ell \times \mathbf{B})$\\
-
 \[
   \tau_{\text{ind}}
   =
   \begin{cases}
-    \dfrac{2}{\pi}\,\phi\,i, & \text{under the pole face} \\
-    0, & \text{beyond the pole edges}
+    2rilB = \dfrac{2}{\pi}\,\phi\,i, & \text{...} \\
+    0, & \text{...}
   \end{cases}
 \]
+where $A_p = \pi r l$ and $\phi = A_p B$.\\
+\[
+  \tau_{\text{ind}} = \left(\frac{PZ}{2\pi a}\right)\phi I_A = K \phi I_A
+\]
+where $K$ is a machine constant, $Z$ is total number of conductors,
+$P$ is number of poles, and $a$ is number of current paths
+
+Note: If given a $\tau_\text{load}$, set it equal to
+$\tau_\text{induced}$ to solve \\

@@ -19,6 +19,7 @@
 \usepackage[framemethod=tikz]{mdframed}
 \usepackage{microtype}
 \usepackage{pdfpages}
+\usepackage{titlesec}
 
 \usepackage{lastpage}
 \usepackage{fancyhdr}
@@ -26,6 +27,22 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath, amssymb}
+
+% ---- Compact heading styles ----
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.5em}{}%
+\titlespacing*{\section}{0pt}{1ex}{0.6ex}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{0.5em}{}%
+\titlespacing*{\subsection}{0pt}{0.8ex}{0.5ex}
+\titleformat{\subsubsection}{\normalfont\bfseries\normalsize}{\thesubsubsection}{0.5em}{}%
+\titlespacing*{\subsubsection}{0pt}{0.6ex}{0.4ex}
+\titleformat{\paragraph}{\normalfont\itshape}{}{0pt}{}%
+\titlespacing*{\paragraph}{0pt}{0.8ex}{0.4ex}
+
+% Tighter display math spacing (compact crib sheet layout)
+\setlength{\abovedisplayskip}{0.7ex}
+\setlength{\belowdisplayskip}{0.7ex}
+\setlength{\abovedisplayshortskip}{0.5ex}
+\setlength{\belowdisplayshortskip}{0.5ex}
 
 % ---- Compact definition macros ----
 % Single-equation: title + (compact) display-style math inline

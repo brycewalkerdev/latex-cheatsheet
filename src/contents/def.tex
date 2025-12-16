@@ -7,8 +7,8 @@
 \colorlet{circle area}{myblue!5}
 
 \tikzset{filled/.style={fill=circle area, draw=circle edge, thick},
-    outline/.style={draw=circle edge, thick}}
-    
+outline/.style={draw=circle edge, thick}}
+
 \pgfdeclarelayer{background}
 \pgfsetlayers{background,main}
 
@@ -19,31 +19,23 @@
 \pagestyle{empty}
 
 \global\mdfdefinestyle{header}{%
-linecolor=gray,linewidth=1pt,%
-leftmargin=0mm,rightmargin=0mm,skipbelow=0mm,skipabove=0mm,
-}
-
-\newcommand{\header}{
-\begin{mdframed}[style=header]
-\footnotesize
-\sffamily
-Machines Exam 2\\
-von~Tim~S.,~Seite~\thepage~von~2
-\end{mdframed}
+  linecolor=gray,linewidth=1pt,%
+  leftmargin=0mm,rightmargin=0mm,skipbelow=0mm,skipabove=0mm,
 }
 
 \pagestyle{fancy}
 \fancyhf{} % clear
 \renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\footnotesize\sffamily Machines Exam 1}
-\fancyhead[R]{\footnotesize\sffamily Bryce Walker, 10909834 \thepage{} of \pageref{LastPage}}
+\fancyhead[L]{\footnotesize\sffamily Machines Exam 3}
+\fancyhead[R]{\footnotesize\sffamily Bryce Walker, 10909834
+\thepage{} of \pageref{LastPage}}
 \setlength{\headheight}{14pt}
 % \setlength{\headsep}{4pt}
 % Give yourself a little top margin for the header:
 % \usepackage[top=8mm,bottom=1mm,left=0mm,right=1mm]{geometry}
 
-
-% \makeatletter % Author: https://tex.stackexchange.com/questions/218587/how-to-set-one-header-for-each-page-using-multicols
+% \makeatletter % Author:
+% https://tex.stackexchange.com/questions/218587/how-to-set-one-header-for-each-page-using-multicols
 % \renewcommand{\section}{\@startsection{section}{1}{0mm}%
 %                                 {.2ex}%
 %                                 {.2ex}%x
