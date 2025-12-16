@@ -23,6 +23,27 @@
 \usepackage{lastpage}
 \usepackage{fancyhdr}
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+
+% ---- Compact definition macros ----
+% Single-equation: title + (compact) display-style math inline
+\newcommand{\defn}[2]{%
+  \par\noindent\textit{#1}\hspace{0.75em}%
+  \(\displaystyle #2\)%
+}
+
+% Multi-equation: title + aligned block inline (compact, no extra display spacing)
+\newcommand{\defnmath}[2]{%
+  \par\noindent\textit{#1}\hspace{0.75em}%
+  \(\displaystyle
+    \begin{aligned}[t]
+      #2
+    \end{aligned}
+  \)%
+}
+
 \let\bar\overline
 
 % \include{contents/def}
