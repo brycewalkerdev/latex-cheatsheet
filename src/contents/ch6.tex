@@ -1,0 +1,91 @@
+\section{CH6 Induction Motors}
+
+\textbf{Mag Field Rotation Speed} \\
+$n_{\text{sync}} = \frac{120 f_{se}}{P}$ \\
+
+\textbf{Voltage inducted in rotor bar} \\
+$e_{\text{ind}} = (\mathbf{v} \times \mathbf{B}) \cdot \mathbf{I}$ \\
+
+\textbf{Induced Torque} \\
+$\tau_{\text{ind}} = k \, \mathbf{B}_R \times \mathbf{B}_S$ \\
+$\tau_{\text{ind}} = k \, \mathbf{B}_R \mathbf{B}_{net} \sin\delta $\\
+
+\textbf{Slip speed} \\
+$n_{\text{slip}} = n_{\text{sync}} - n_m$ \\
+
+\textbf{Slip} \\
+$s = \frac{n_{\text{sync}} - n_m}{n_{\text{sync}}} \times 100\%$ \\
+$s = \frac{\omega_{\text{sync}} - \omega_m}{\omega_{\text{sync}}} \times 100\%$ \\
+
+$E_r = s E_{R0}$ Where $E_{R0}$ is the rotor voltage at locked-rotor (power on) \\
+
+\textbf{Rotor Frequency} \\
+$f_{re} = s f_{se}$ \\
+$f_{re} = \frac{P}{120} (n_{\text{sync}} - n_m)$ \\
+
+\textbf{Torque} \\
+$\tau_{\text{load}} = \frac{P_{\text{out}}}{\omega_m}$ \\
+$\tau_{\text{load (lb * ft)}} = \frac{5252 \times P_{\text{out in hp}}}{n_{\text{rev/min}}}$ \\
+$\tau_{\text{ind}} = \frac{P_\text{AG}}{\omega_\text{sync}}$
+
+\textbf{Other Quantities} \\
+$X_R = 2 \pi f_{re} L_R = s X_{R0}$ \\
+$\mathbf{I_R} = \frac{\mathbf{E_{R}}}{R_R + jsX_{R0}} = \frac{\mathbf{E_{R0}}}{R_R/s + j X_{R0}}$ \\
+Using a circuit with only voltage, inductance, and resistance: \\
+$Z_{R,eq} = R_R/s + j X_{r0}$ \\
+
+\defn{Efficiency:}{
+\eta = \frac{P_{out}}{P_{in}} \times 100 \%
+}
+
+\textbf{Power} \\
+\defn{Input Power:}{
+P_{in} = \sqrt{3}V_tI_l\cos\theta
+}
+\defn{Copper Losses:}{
+P_{SCL} = 3I^2_1R_1
+}
+\defn{Core Losses:}{
+P_{core} = 3E^2_1G_C
+}
+\defn{Air Gap:}{
+\\
+P_{AG} = P_{in} - P_{SCL} - P_{core} \\
+P_{AG} = 3I^2_2\frac{R_2}{s}
+}
+\defn{Rotor Copper Losses:}{
+\\
+P_{\text{RCL}} = 3I^2_2 R_2
+}
+\defn{Converted Power:}{
+\\
+P_{\text{conv}} = 3I^2_2R_2(\frac{1-s}{s}) \\
+P_{\text{conv}} = (1-s)P_{AG} \\
+P_{\text{conv}} = \tau_\text{ind}\omega_m \\
+}
+\defn{Rotor PF:}{
+\\
+PF_R =\cos\left(\tan^{-1}{\frac{sX_{R0}}{R_R}}\right)
+} \\
+\textbf{Thevenin} \\
+$V_{th} = V_\phi\frac{X_M}{\sqrt{R^2_1 + (X_1 + X_M)^2}}$ \\
+$V_{th} \approx V_\phi\frac{X_M}{X_1+X_M}$ \\
+$R_{th} \approx R_1\left(\frac{X_M}{X_1+X_M}\right)^2$ \\
+$X_{TH} \approx X_1$ \\
+$\tau_{\text{ind}} = \frac{3V^2_{TH}R_2/s}{\omega_{\text{sync}}[(R_{TH} + R_2/s)^2 + (X_{TH} + X_2)^2]}$
+
+\textbf{Pullout (Max) Torque} \\
+$s_\text{max} = \frac{R_2}{\sqrt{R^2_{TH} + (X_{TH}+ X_2)^2}}$ \\
+$\tau_\text{max} = \frac{3V^2_{TH}}{2\omega_\text{sync}[R_{TH}+\sqrt{R^2_{TH}+(X_{TH}+X_2)^2]}}$ \\
+Note: $\tau_{ind} = \frac{P_\text{conv}}{\omega_m}$ \\
+
+\textbf{Starting Torque} \\
+Use $\tau_\text{max}$ and set $s = 1$
+
+\textbf{Notes from examples} \\
+- In linear region if $\tau$ doubles, $s$ doubles \\
+- If Motor resistance doubles, $s$ at $\tau_\text{max}$ doubles \\
+
+\textbf{Induction Generator} \\
+- If $n_\text{sync} < n_m < n_\text{pushover}$, motor becomes a generator \\
+- Good for windmills, heat recovery systems, supplimentary power sources. Output voltage will be controlled by external power system, PF correction by cap bank\\
