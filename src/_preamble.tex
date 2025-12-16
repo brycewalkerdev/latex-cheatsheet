@@ -10,11 +10,12 @@
 \usepackage[nosf]{kpfonts}
 \usepackage[t1]{sourcesanspro}
 \usepackage{multicol}
+\setlength{\columnsep}{12pt} % widen space between columns to avoid overlap
 \usepackage{wrapfig}
 % \usepackage[top=0mm,bottom=1mm,left=0mm,right=1mm]{geometry}
 % make room for a header line:
 \usepackage[includehead,headsep=4pt,
-            top=5mm,bottom=5mm,left=5mm,right=5mm]{geometry}
+top=5mm,bottom=5mm,left=5mm,right=5mm]{geometry}
 
 \usepackage[framemethod=tikz]{mdframed}
 \usepackage{microtype}
@@ -31,7 +32,7 @@
 % ---- Compact heading styles ----
 \titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.5em}{}%
 \titlespacing*{\section}{0pt}{1ex}{0.6ex}
-\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{0.5em}{}%
+\titleformat{\subsection}{\normalfont\bfseries\footnotesize}{\thesubsection}{0.5em}{}%
 \titlespacing*{\subsection}{0pt}{0.8ex}{0.5ex}
 \titleformat{\subsubsection}{\normalfont\bfseries\normalsize}{\thesubsubsection}{0.5em}{}%
 \titlespacing*{\subsubsection}{0pt}{0.6ex}{0.4ex}
@@ -51,7 +52,8 @@
   \(\displaystyle #2\)%
 }
 
-% Multi-equation: title + aligned block inline (compact, no extra display spacing)
+% Multi-equation: title + aligned block inline (compact, no extra
+% display spacing)
 \newcommand{\defnmath}[2]{%
   \par\noindent\textit{#1}\hspace{0.75em}%
   \(\displaystyle
